@@ -1,0 +1,27 @@
+{
+  "name": "openreader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/precache.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "android:sync": "npm run build && cap sync android",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "dexie": "4.0.11",
+    "epubjs": "0.3.93",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "vite": "6.4.6"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.9.9"
+  }
+}

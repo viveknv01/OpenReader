@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161c21"><meta name="description" content="Read and listen to your own books offline."><link rel="manifest" href="./manifest.webmanifest"><title>OpenReader</title></head>
+<body>
+<main id="library" class="library">
+  <div class="library-title"><div><p class="brand">OPENREADER</p><h1>Your library</h1></div><button id="librarySettings" class="icon" aria-label="Settings" title="Settings">⚙</button></div>
+  <div class="library-actions"><button id="importBook" class="primary">＋ Add book</button><input id="files" type="file" accept=".pdf,.epub,.txt,application/pdf,application/epub+zip,text/plain" multiple hidden><input id="search" type="search" placeholder="Find a book" aria-label="Search library"></div>
+  <div id="books" class="books"></div>
+  <p id="libraryStatus" class="muted" role="status"></p>
+</main>
+<main id="reader" class="reader" hidden>
+  <section id="pageSurface" class="page-surface" tabindex="0" aria-label="Reading page. Tap to show playback and navigation controls.">
+    <div id="pdfWrap"><canvas id="pdfCanvas" aria-label="PDF page"></canvas></div>
+    <article id="textPage" class="text-page"></article>
+  </section>
+  <button id="reveal" class="reveal" title="Show controls" aria-label="Show reader controls">⋯</button>
+  <div id="readerControls" class="reader-controls" aria-label="Reader controls">
+    <div class="floating top-controls">
+      <button id="back" class="icon" aria-label="Library" title="Library">‹</button><div class="book-title"><strong id="currentTitle"></strong><small id="currentChapter"></small></div><button id="readerSettings" class="icon" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+    <div class="floating playback">
+      <div class="page-nav"><button id="prevPage" aria-label="Previous page">‹</button><button id="jump" class="page-number" aria-label="Choose page"><span id="pageLabel"></span></button><button id="nextPage" aria-label="Next page">›</button><button id="chapters" title="Chapters" aria-label="Chapters">☰</button></div>
+      <div class="player"><button id="previousPart" class="icon" aria-label="Previous narration segment" title="Previous segment">⏮</button><button id="play" class="play" aria-label="Start reading">▶</button><button id="nextPart" class="icon" aria-label="Next narration segment" title="Next segment">⏭</button><button id="stop" class="icon" aria-label="Stop narration" title="Stop">■</button></div>
+      <div class="player-meta"><button id="voiceShortcut" class="subtle">Voice &amp; speed</button><span id="playStatus" role="status">Ready</span></div>
+    </div>
+  </div>
+</main>
+<dialog id="settings"><div class="dialog-head"><h2>Settings</h2><button data-close="settings" aria-label="Close settings">×</button></div>
+  <label>Appearance<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label>Language<select id="language"></select></label>
+  <label>Voice<select id="voice"></select></label>
+  <p id="voiceHint" class="muted"></p><button id="voiceTest">Test voice</button>
+  <label class="check"><input type="checkbox" id="offlineOnly"> Only offline voices</label>
+  <label>Reading speed <output id="speedValue"></output><input id="speed" type="range" min="0.5" max="2" step="0.05"></label>
+  <label>Pitch <output id="pitchValue"></output><input id="pitch" type="range" min="0.5" max="1.5" step=".05"></label>
+  <label>Sleep timer<select id="timer"><option value="0">Off</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+  <details><summary>PDF narration: skip header and footer</summary><label>Top excluded (%)<input id="topMargin" type="number" min="0" max="35" step="1"></label><label>Bottom excluded (%)<input id="bottomMargin" type="number" min="0" max="35" step="1"></label><label class="check"><input id="skipNumbers" type="checkbox"> Skip isolated page numbers</label><p class="muted">Only affects narration, not the original PDF page. Set 0 to disable margins.</p></details>
+  <button id="saveSettings" class="primary">Done</button>
+</dialog>
+<dialog id="pageDialog"><div class="dialog-head"><h2>Go to page</h2><button data-close="pageDialog" aria-label="Close">×</button></div><form id="jumpForm"><label>Page<input id="pageInput" type="number" required min="1"></label><button class="primary" type="submit">Go</button></form></dialog>
+<dialog id="chapterDialog"><div class="dialog-head"><h2>Chapters</h2><button data-close="chapterDialog" aria-label="Close">×</button></div><div id="chapterList" class="chapters"></div></dialog>
+<div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body></html>

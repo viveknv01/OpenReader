@@ -1,0 +1,8 @@
+OPENREADER PWA
+
+Upload the contents of this folder to an HTTPS static web host (or localhost).
+Opening index.html directly from the filesystem is not supported.
+Open the site online once, allow the offline cache to install, then use
+your browser's Install or Add to Home Screen menu. Import local books.
+The Android APK, not the PWA, is required for reliable screen-locked narration.
+No login or backend is required.

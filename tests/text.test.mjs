@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {splitText,pdfLines,logicalPages} from '../src/text.js';
+test('chunking keeps every nonspace character, including Malayalam',()=>{const text=('Welcome to OpenReader! മലയാളം വായന. '+ 'words '.repeat(50)).repeat(8);const chunks=splitText(text,120);assert.ok(chunks.every(x=>x.length<=120));assert.equal(chunks.join('').replace(/\s/g,''),text.replace(/\s/g,''));});
+test('margin exclusion and page numbers',()=>{const make=(str,y)=>({str,transform:[1,0,0,10,0,y],height:10,hasEOL:true});assert.equal(pdfLines([make('Header',5),make('Text',50),make('1',80),make('Footer',95)],{height:100,convertToViewportPoint:(x,y)=>[x,y]},{top:10,bottom:10,skipNumbers:true}),'Text')});
+test('logical pages bound length',()=>assert.ok(logicalPages('word '.repeat(2000)).every(p=>p.length<=1800)));
